@@ -14,7 +14,7 @@ export function Screen({ title, children }: ScreenProps) {
     <SafeAreaView
       edges={['top', 'left', 'right']}
       style={[styles.container, { backgroundColor: theme.background }]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text accessibilityRole="header" style={[styles.title, { color: theme.text }]}>
           {title}
         </Text>

@@ -7,6 +7,7 @@ npm install
 npm run android     # ouvre l'app sur un émulateur ou un téléphone branché
 npm run typecheck   # vérifie les types
 npm run lint        # vérifie le code
+npm test            # lance les tests
 ```
 
 - `src/app` : écrans, un fichier par onglet

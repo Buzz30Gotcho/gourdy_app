@@ -2,7 +2,7 @@
 
 Application mobile qui aide à boire assez d'eau, pensée pour fonctionner avec une gourde connectée. Projet YDays (Ynov).
 
-> **Projet en cours de démarrage.** La navigation et le thème sont en place, les écrans sont encore vides.
+> **Projet en cours de démarrage.** Le suivi de l'hydratation est en cours de test, les autres écrans arrivent ensuite.
 
 ## Avancement
 
@@ -19,7 +19,7 @@ Le détail est dans le [cahier des charges](docs/cahier-des-charges.md).
 ## Technologies
 
 - **Application** : React Native, Expo (SDK 58), TypeScript
-- **Données sur le téléphone** : SQLite (à venir)
+- **Données sur le téléphone** : SQLite
 - **Comptes et synchronisation** : Supabase (à venir)
 
 ## Lancer l'application
@@ -44,6 +44,7 @@ Depuis `apps/mobile` :
 ```bash
 npm run typecheck
 npm run lint
+npm test
 ```
 
 ## Organisation
