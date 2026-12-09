@@ -1,0 +1,42 @@
+Encool -63a12001df91
+adresse : 63:A1:20:01:DF:91  
+48 dBm
+Voici à quoi servent les icônes de ta photo :
+
+┌──────────────────┬───────────────────────────────┬─────────────────────┬───────────────────────────────┐
+│      Icône       │              Où               │        Rôle         │       Tu peux appuyer ?       │
+├──────────────────┼───────────────────────────────┼─────────────────────┼───────────────────────────────┤
+│ ⬆️ flèche vers   │ 11110002 et 11110003          │ envoyer quelque     │ ❌ non                        │
+│ le haut          │                               │ chose à la gourde   │                               │
+├──────────────────┼───────────────────────────────┼─────────────────────┼───────────────────────────────┤
+│ ⬇️ flèche vers   │ lignes « Client               │                     │ ✅ oui, mais ça ne nous       │
+│ le bas           │ Characteristic Configuration  │ lire un réglage     │ apprendra pas grand-chose     │
+│                  │ »                             │                     │                               │
+├──────────────────┼───────────────────────────────┼─────────────────────┼───────────────────────────────┤
+│ ⤓ trois flèches  │ 11110003, en haut à droite    │ écouter ce que la   │ ✅ oui, c'est celle-là        │
+│ vers le bas      │                               │ gourde envoie       │                               │
+└──────────────────┴───────────────────────────────┴─────────────────────┴───────────────────────────────┘
+🎉 J'ai décodé le langage de la gourde. J'ai tout écrit dans docs/protocole-gourde.md (le fichier n'est pas encore commité).
+
+En bref :
+
+1. Toutes les trames commencent par FA FA 5A 5A. Elles contiennent ensuite un numéro de commande, les données, et un petit code de contrôle. J'ai trouvé comment calculer ce code et je l'ai vérifié sur les 50 trames enregistrées, sans aucune erreur.
+2. Pour avoir des données, il suffit d'une question. Encool envoie « donne-moi ton état » (FA FA 5A 5A 04 A2 FF FB 00 00 00 00). La gourde répond, puis renvoie son état toute seule à chaque changement. Ça explique aussi pourquoi elle ne disait rien dans nRF Connect : on ne lui avait rien demandé.
+3. L'état contient le niveau d'eau en %. C'est confirmé avec tes captures :
+   - 11:50 → 33 %, comme ce qu'affichait Encool à 11:44 ;
+   - 12:07 → 61 % ;
+En bref :
+
+1. Toutes les trames commencent par FA FA 5A 5A. Elles contiennent ensuite un numéro de commande, les données, et un petit code de contrôle. J'ai trouvé comment calculer ce code et je l'ai vérifié sur les 50 trames enregistrées, sans aucune erreur.
+2. Pour avoir des données, il suffit d'une question. Encool envoie « donne-moi ton état » (FA FA 5A 5A 04 A2 FF FB 00 00 00 00). La gourde répond, puis renvoie son état toute seule à chaque changement. Ça explique aussi pourquoi elle ne disait rien dans nRF Connect : on ne lui avait rien demandé.
+3. L'état contient le niveau d'eau en %. C'est confirmé avec tes captures :
+   - 11:50 → 33 %, comme ce qu'affichait Encool à 11:44 ;
+   - 12:07 → 61 % ;
+   - 12:23:05 → 44 %, au moment exact de ta gorgée.
+
+   Il y a aussi probablement la température (autour de 25 °C) et peut-être la batterie. Ces deux-là restent à confirmer.
+4. La gourde ne compte pas les gorgées elle-même. Encool les calcule à partir de la baisse du niveau : 61 % → 44 % sur 720 ml, ça fait environ 122 ml. Notre app fera pareil.
+
+Ce que ça veut dire : on a tout ce qu'il faut pour que l'app Gourdy lise la gourde sans Encool.
+
+Prochaine étape : coder le Bluetooth dans l'app. Il faudra une version de l'app installée directement sur ton Samsung (un « development build »), car le Bluetooth ne marche pas dans Expo Go. On attaque ça maintenant, ou je fais d'abord les rappels ?
